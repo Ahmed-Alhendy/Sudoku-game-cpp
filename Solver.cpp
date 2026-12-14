@@ -35,7 +35,6 @@ bool Solver::Solve(Board &board)
     return true;
 }
 
-// Counts solutions (stops at limit). Picks the cell with the fewest candidates first to stay fast.
 int Solver::countSolutions(Board &board, int limit)
 {
     int bestR = -1, bestC = -1, bestCount = 10;
@@ -73,7 +72,7 @@ int Solver::countSolutions(Board &board, int limit)
 
     if (bestR == -1)
     {
-        return 1; // board is full
+        return 1;
     }
 
     int total = 0;

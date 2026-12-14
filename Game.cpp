@@ -69,7 +69,6 @@ void Game::playLoop()
     }
 }
 
-// Reads one line of numbers. Non-numeric input gives an empty list.
 bool Game::readNumbers(vector<int> &numbers)
 {
     string line;
@@ -144,7 +143,7 @@ bool Game::processTurn()
         }
         if (input.size() == 1 && input[0] == 0)
         {
-            return true; // change the row, no mistake counted
+            return true;
         }
         if (input.size() == 2)
         {
@@ -175,7 +174,7 @@ void Game::handleMove(int row, int col, int num)
         board.clearCell(row, col);
         return;
     }
-    // any number already on the board is correct, so don't punish a wrong cell choice
+
     if (!board.isCellEmpty(row, col))
     {
         ui.displayMessage("This cell is already solved.");

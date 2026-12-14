@@ -31,7 +31,6 @@ void Generator::fillDiagonalBoxes(Board &board)
     }
 }
 
-// Removes a cell only if the puzzle still has exactly one solution
 bool Generator::removeCells(Board &board, int emptyCellsCount)
 {
     vector<int> positions(81);
@@ -116,13 +115,12 @@ void Generator::generate(Board &board, Board &solution, Difficulty difficulty)
     uniform_int_distribution<int> dist(minEmpty, maxEmpty);
     int emptyCount = dist(gen);
 
-    // retry with a new grid if we can't remove enough cells
     do
     {
         board.reset();
         fillDiagonalBoxes(board);
         solver.Solve(board);
-        solution = board; // save the full answer before removing cells
+        solution = board;
     } while (!removeCells(board, emptyCount));
 
     markFixedCells(board);

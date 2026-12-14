@@ -15,7 +15,7 @@ private:
     bool isRunning;
     void startNewGame();
     void playLoop();
-    bool processTurn(); // false = round is over
+    bool processTurn();
     bool readNumbers(std::vector<int> &numbers);
     void showSolution();
     void handleMove(int row, int col, int num);
@@ -25,4 +25,4 @@ public:
     Game();
     ~Game();
     void run();
-};
+};
